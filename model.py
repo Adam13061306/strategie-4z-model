@@ -1,5 +1,5 @@
 """
-Model peněžních toků a simulace Monte Carlo pro rodinu Millerových (strategie 4Z).
+Model peněžních toků a simulace Monte Carlo pro rodinu Štístkových (strategie 4Z).
 
 Vše v Kč, roční kroky. Rok 1 = první rok po investování.
 Spuštění:  python model.py            (s výdajovým pravidlem, jako v reportu)
@@ -13,13 +13,13 @@ import numpy as np
 START_CAPITAL = 30_000_000
 INFLATION = 0.02                     # cíl ČNB
 YEARS = 60                           # test "ideálně navždy"
-YEARS_TO_90 = 48                     # Jamesovi je 42 let
+YEARS_TO_90 = 48                     # Martinovi je 42 let
 
 EXPENSES = 140_000 * 12 - 12_900 * 12        # výdaje bez splátky, rostou s inflací
 MORTGAGE_PAYMENT = 12_900 * 12               # pevná splátka, roky 1-4
 MORTGAGE_PAYOFF = 2_083_700                  # zůstatek na konci fixace (rok 4 = 2030)
 SALARY_EACH = 40_000 * 12                    # čistý příjem 80 tis. měsíčně, bez valorizace
-RETIRE_JAMES, RETIRE_WIFE = 25, 28           # důchod v 67 letech
+RETIRE_MARTIN, RETIRE_WIFE = 25, 28           # důchod v 67 letech
 PENSION_EACH = 20_000 * 12                   # státní důchod v dnešních cenách
 CHILD_GIFTS = {12: 2_000_000, 14: 2_000_000} # děti v letech 2038 a 2040
 
@@ -67,7 +67,7 @@ def withdrawals(boat):
         spend += MORTGAGE_PAYMENT if t <= 4 else 0
         spend += MORTGAGE_PAYOFF if t == 4 else 0
         spend += run * infl if t <= run_years else 0
-        income = (SALARY_EACH if t <= RETIRE_JAMES else PENSION_EACH * infl) \
+        income = (SALARY_EACH if t <= RETIRE_MARTIN else PENSION_EACH * infl) \
                + (SALARY_EACH if t <= RETIRE_WIFE else PENSION_EACH * infl)
         out[t] = spend - income
     return out
@@ -119,7 +119,7 @@ def main():
     base = withdrawals(BOATS["bez lodi"])
 
     print("POŽADOVANÁ NÁVRATNOST (stálý nominální výnos p. a.)")
-    print(f"  peníze vydrží do Jamesových 90 let   {required_return(base, YEARS_TO_90):6.2%}")
+    print(f"  peníze vydrží do Martinových 90 let   {required_return(base, YEARS_TO_90):6.2%}")
     print(f"  peníze vydrží 60 let                 {required_return(base):6.2%}")
     print(f"  majetek si zachová reálnou hodnotu   {required_return(base, keep_real=START_CAPITAL):6.2%}")
     for name, boat in list(BOATS.items())[1:]:

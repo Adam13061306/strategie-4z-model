@@ -1,6 +1,6 @@
 # Strategie 4Z: model peněžních toků a simulace Monte Carlo
 
-Model k investiční strategii **„Svoboda čekat"** pro fiktivní rodinu Millerových
+Model k investiční strategii **„Svoboda čekat"** pro fiktivní rodinu Štístkových
 (počáteční kapitál 30 000 000 Kč), zpracované pro soutěž v portfoliovém managementu.
 
 ## Co model dělá
@@ -31,7 +31,7 @@ Model k investiční strategii **„Svoboda čekat"** pro fiktivní rodinu Mille
 |---|---:|
 | Požadovaná návratnost, peníze vydrží 60 let | 4,76 % p. a. |
 | Očekávaný výnos portfolia (před náklady) | 5,61 % p. a. |
-| Pravděpodobnost, že peníze vydrží do Jamesových 90 let | 81,7 % |
+| Pravděpodobnost, že peníze vydrží do Martinových 90 let | 81,7 % |
 | Medián majetku za 15 let (dnešní ceny) | 27,6 mil. Kč |
 | Zátěžový test, akcie −30 % | −14,3 % |
 
