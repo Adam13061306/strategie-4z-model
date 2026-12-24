@@ -37,6 +37,7 @@ BOATS = {   # cena lodi, roční provoz, počet let provozu
 # na J.P. Morgan Long-Term Capital Market Assumptions 2027 a výnosech SD ČR.
 ASSETS = ["hotovost", "SD ČR", "glob. dluhopisy", "akcie", "zlato"]
 MU = np.array([0.035, 0.048, 0.040, 0.070, 0.040])
+COSTS = 0.005  # náklady ETF a rozpočet na opční pojistku p. a. (simulace počítá po nákladech)
 VOL = np.array([0.005, 0.055, 0.045, 0.165, 0.150])
 CORR = np.array([[1.0, 0.2, 0.2, 0.0, 0.0],
                  [0.2, 1.0, 0.7, 0.0, 0.1],
@@ -94,7 +95,7 @@ def simulate(weights, flows, rng):
     """10 000 náhodných průběhů trhů, roční rebalancování, výsledky v dnešních Kč."""
     w = np.array(weights)
     cov = np.outer(VOL, VOL) * CORR
-    mu_log = np.log1p(MU) - 0.5 * np.diag(cov)          # lognormální výnosy
+    mu_log = np.log1p(MU - COSTS) - 0.5 * np.diag(cov)          # lognormální výnosy
     z = rng.standard_normal((N_SIMS, YEARS, len(ASSETS)))
     port_r = np.expm1(mu_log + z @ np.linalg.cholesky(cov).T) @ w
     wealth = np.full(N_SIMS, START_CAPITAL - flows[0], dtype=float)
@@ -128,7 +129,7 @@ def main():
     print("\nOČEKÁVANÝ VÝNOS A KOLÍSAVOST")
     for name, w in PORTFOLIOS.items():
         w = np.array(w)
-        print(f"  {name:26s} {w @ MU:6.2%}   kolísavost {np.sqrt(w @ cov @ w):6.2%}")
+        print(f"  {name:26s} {w @ MU:6.2%}   po nákladech {w @ MU - COSTS:6.2%}   kolísavost {np.sqrt(w @ cov @ w):6.2%}")
 
     print(f"\nMONTE CARLO, {N_SIMS:,} scénářů, výdajové pravidlo: {'ano' if GUARDRAIL else 'ne'}"
           .replace(",", " "))

@@ -31,8 +31,9 @@ Model k investiční strategii **„Svoboda čekat"** pro fiktivní rodinu Ští
 |---|---:|
 | Požadovaná návratnost, peníze vydrží 60 let | 4,76 % p. a. |
 | Očekávaný výnos portfolia (před náklady) | 5,61 % p. a. |
-| Pravděpodobnost, že peníze vydrží do Martinových 90 let | 81,7 % |
-| Medián majetku za 15 let (dnešní ceny) | 27,6 mil. Kč |
+| Očekávaný výnos portfolia po nákladech (simulace počítá s ním) | 5,11 % p. a. |
+| Pravděpodobnost, že peníze vydrží do Martinových 90 let | 71,6 % |
+| Medián majetku za 15 let (dnešní ceny) | 25,1 mil. Kč |
 | Zátěžový test, akcie −30 % | −14,3 % |
 
 Úplný výstup je v souboru [`vysledky.txt`](vysledky.txt).
