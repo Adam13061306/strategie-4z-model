@@ -46,3 +46,7 @@ python model.py --bez-pravidla  # bez výdajového pravidla
 Výsledky jsou díky pevnému semeni náhodného generátoru vždy stejné.
 
 *Model slouží jako podklad soutěžní práce. Nejde o investiční doporučení.*
+
+## Výběr akcií
+
+Bodovací systém a jeho výsledky pro všechny posuzované akcie jsou v souboru [hodnoceni-akcii.md](hodnoceni-akcii.md).
